@@ -1,5 +1,23 @@
 #!/bin/bash
 
+while getopts "h" flag; do
+    case $flag in
+    h)
+            printf "Linux Fundamental Scan!\n"
+            printf -- "---------------------------------\n"
+            printf "This tool gathers and displays basic information about your system: \n"
+            printf "[*]The System's Public IP.\n"
+            printf "[*]The NICs private IP.\n"
+            printf "[*]The systems MAC address.\n"
+            printf "[*]CPU usage of top 5 processes.\n"
+            printf "[*]Total and Available memory.\n"
+            printf "[*]Active services with their status.\n"
+            printf "[*]Top 10 largest files in /home.\n"
+            exit 0
+            ;;
+    esac
+done        
+
 #System Diagnostics
 #1. Identify the system's public IP.
 printf -- "Public IP\n"
